@@ -35,3 +35,25 @@ test('progress counts honorable mentions without treating them as completed watc
  assert.deepEqual(rewatchProgress(items),{completed:84,honorable:1,counted:85,total:132,percent:64});
  assert.deepEqual(rewatchProgress([]),{completed:0,honorable:0,counted:0,total:0,percent:0});
 });
+import {compareRatings,topRated,ratingDistribution} from '../lib/planner-ui.mjs';
+
+test('rating order includes zero and keeps unrated entries last in both directions', () => {
+ const items=[{rating:null},{rating:10},{rating:0},{rating:3.5}];
+ assert.deepEqual([...items].sort(compareRatings).map(i=>i.rating),[10,3.5,0,null]);
+ assert.deepEqual([...items].sort((a,b)=>compareRatings(a,b,true)).map(i=>i.rating),[0,3.5,10,null]);
+});
+
+test('top rated keeps every tie, including more than six perfect scores', () => {
+ const perfect=Array.from({length:12},()=>({rating:10}));
+ assert.equal(topRated([...perfect,{rating:9.5},{rating:null}]).length,12);
+ assert.deepEqual(topRated([{rating:0},{rating:null}]),[{rating:0}]);
+ assert.deepEqual(topRated([]),[]);
+});
+
+test('rating distribution includes zero without counting unrated titles', () => {
+ const buckets=ratingDistribution([{rating:0},{rating:null},{rating:0.5},{rating:10}]);
+ assert.equal(buckets.length,11);
+ assert.equal(buckets[0].count,1);
+ assert.equal(buckets[1].count,1);
+ assert.equal(buckets[10].count,1);
+});
