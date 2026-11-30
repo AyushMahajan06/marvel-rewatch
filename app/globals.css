@@ -47,5 +47,8 @@ td, .review-text, .review-snippet p, .insights p { font-size:16px; }
 .rating-sort:hover{color:var(--text)}
 .rating-sort svg{flex-shrink:0}
 .favorites strong{line-height:1.5}
+.favorites{gap:10px}
+.favorites>button{padding:12px 14px;gap:8px}
+.favorite-score{font-size:28px;line-height:1.1}
 .histogram{gap:6px}
 .histogram>div{min-width:0}
